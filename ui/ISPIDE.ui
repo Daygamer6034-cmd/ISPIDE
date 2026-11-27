@@ -1,0 +1,736 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1044</width>
+    <height>704</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>0</width>
+    <height>704</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>ISPIDE</string>
+  </property>
+  <property name="windowIcon">
+   <iconset>
+    <normaloff>logo.png</normaloff>logo.png</iconset>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* Ventana principal y contenedores */
+QMainWindow, QWidget {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Divisores de paneles */
+QSplitter::handle {
+    background-color: #334155;
+}
+QSplitter::handle:hover {
+    background-color: #475569;
+}
+
+/* Docks (Paneles acoplables) */
+QDockWidget {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+}
+QDockWidget &gt; QWidget {
+    background-color: #1e293b;
+}
+
+/* Barra de Herramientas */
+QToolBar {
+    background-color: #0f172a;
+    border: none;
+    border-bottom: 1px solid #1e293b;
+    spacing: 8px;
+    padding: 6px 10px;
+}
+QToolButton {
+    background-color: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+}
+QToolButton:hover {
+    background-color: #334155;
+    color: #f8fafc;
+    border: 1px solid #38bdf8;
+}
+QToolButton:pressed {
+    background-color: #0f172a;
+}
+
+/* Botones Estándar */
+QPushButton {
+    background-color: #334155;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 12px;
+}
+QPushButton:hover {
+    background-color: #475569;
+    color: #f8fafc;
+}
+QPushButton:pressed {
+    background-color: #1e293b;
+}
+
+/* Campos de Texto y Entradas */
+QLineEdit, QTextEdit, QPlainTextEdit, QComboBox {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 4px;
+    padding: 4px;
+    selection-background-color: #334155;
+    selection-color: #38bdf8;
+	font-size:14px
+}
+
+/* Árboles y Listas */
+QTreeWidget, QTreeView, QListView {
+    background-color: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 4px;
+}
+QTreeWidget::item:selected, QTreeView::item:selected, QListView::item:selected {
+    background-color: #334155;
+    color: #38bdf8;
+}
+
+/* Pestañas */
+QTabWidget::pane {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 4px;
+}
+QTabBar {
+    background-color: #0f172a;
+}
+QTabBar::tab {
+    background-color: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    padding: 5px 10px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    font-family: 'Segoe UI', sans-serif;
+}
+QTabBar::tab:selected {
+    background-color: #131826;
+    color: #e5ebff;
+    border-bottom: 2px solid #38bdf8;
+    font-weight: bold;
+}
+QTabBar::tab:hover {
+    background-color: #334155;
+}
+
+/* Barras de Desplazamiento (ScrollBars) */
+QScrollBar:vertical, QScrollBar:horizontal {
+    background-color: #1e293b;
+    width: 10px;
+    height: 10px;
+    margin: 0px;
+}
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background-color: #334155;
+    min-height: 20px;
+    min-width: 20px;
+    border-radius: 4px;
+}
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
+    background-color: #475569;
+}
+QScrollBar::add-line, QScrollBar::sub-line {
+    background: none;
+    height: 0px;
+    width: 0px;
+}</string>
+  </property>
+  <widget class="QWidget" name="PantallaPrincipalWidget">
+   <layout class="QGridLayout" name="gridLayout_4">
+    <item row="0" column="0">
+     <widget class="QTabWidget" name="EditorTextoTab">
+      <property name="enabled">
+       <bool>true</bool>
+      </property>
+      <property name="tabsClosable">
+       <bool>true</bool>
+      </property>
+      <property name="movable">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1044</width>
+     <height>33</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="ArchivoMenu">
+    <property name="title">
+     <string>Archivo</string>
+    </property>
+    <addaction name="GuardarAction"/>
+    <addaction name="GuardarTodoAction"/>
+    <addaction name="separator"/>
+    <addaction name="AbrirProyectoAction"/>
+    <addaction name="AbrirArchivoAction"/>
+    <addaction name="separator"/>
+    <addaction name="NuevoProyectoAction"/>
+    <addaction name="separator"/>
+    <addaction name="EstablecerCarpetaInicialAction"/>
+    <addaction name="EliminarCarpetaInicialAction"/>
+   </widget>
+   <widget class="QMenu" name="MostrarMenu">
+    <property name="title">
+     <string>Mostrar</string>
+    </property>
+    <addaction name="MostrarConsolaAction"/>
+    <addaction name="MostrarVistaPreviaAction"/>
+    <addaction name="MostrarAsistenteAction"/>
+    <addaction name="MostrarNavegadorArchivosAction"/>
+    <addaction name="MostrarNumerosLineasAction"/>
+    <addaction name="OcultarNumerosLineasAction"/>
+   </widget>
+   <widget class="QMenu" name="PerzonalizacionMenu">
+    <property name="title">
+     <string>Perzonalizacion</string>
+    </property>
+    <widget class="QMenu" name="EditarAsitenteMenu">
+     <property name="title">
+      <string>Editar Asitente</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>../iconos/editar_asistente.png</normaloff>../iconos/editar_asistente.png</iconset>
+     </property>
+     <addaction name="EditarAutocompletadosAction"/>
+    </widget>
+    <addaction name="EditarAsitenteMenu"/>
+   </widget>
+   <addaction name="ArchivoMenu"/>
+   <addaction name="MostrarMenu"/>
+   <addaction name="PerzonalizacionMenu"/>
+  </widget>
+  <widget class="QDockWidget" name="NavegadorArchivosWidget">
+   <property name="styleSheet">
+    <string notr="true"/>
+   </property>
+   <property name="windowTitle">
+    <string>Navegador de Archivos</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>1</number>
+   </attribute>
+   <widget class="QWidget" name="NavegadorArchivosWidgetContents">
+    <layout class="QGridLayout" name="gridLayout_2">
+     <item row="0" column="0">
+      <widget class="QTreeView" name="NavegadorArchivosTreeView"/>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="AsistenteWidget">
+   <property name="windowIcon">
+    <iconset>
+     <normaloff>logo.png</normaloff>logo.png</iconset>
+   </property>
+   <property name="windowTitle">
+    <string>Asistente</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="AsistenteWidgetContents">
+    <layout class="QGridLayout" name="gridLayout_7">
+     <item row="2" column="0">
+      <widget class="QScrollArea" name="scrollArea">
+       <property name="widgetResizable">
+        <bool>true</bool>
+       </property>
+       <widget class="QWidget" name="scrollAreaWidgetContents_2">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>338</width>
+          <height>387</height>
+         </rect>
+        </property>
+        <layout class="QGridLayout" name="gridLayout_5">
+         <item row="0" column="0">
+          <widget class="QComboBox" name="ObjetoSelectComboBox"/>
+         </item>
+         <item row="4" column="0">
+          <widget class="QFrame" name="frame">
+           <property name="frameShape">
+            <enum>QFrame::Shape::StyledPanel</enum>
+           </property>
+           <property name="frameShadow">
+            <enum>QFrame::Shadow::Raised</enum>
+           </property>
+           <layout class="QGridLayout" name="gridLayout_14">
+            <item row="0" column="0">
+             <widget class="QWebEngineView" name="FrameWebEngineView">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>75</height>
+               </size>
+              </property>
+              <property name="url">
+               <url>
+                <string>about:blank</string>
+               </url>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="ObjetoSelectLabel">
+           <property name="text">
+            <string>Objeto Seleccionado</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="label">
+           <property name="text">
+            <string>Previsualizacion</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QTabWidget" name="EditorAsistenteTab">
+           <property name="currentIndex">
+            <number>0</number>
+           </property>
+           <widget class="QWidget" name="HtmlTab">
+            <attribute name="title">
+             <string>HTML</string>
+            </attribute>
+            <layout class="QGridLayout" name="gridLayout_8">
+             <item row="0" column="0">
+              <widget class="QScrollArea" name="scrollArea_2">
+               <property name="widgetResizable">
+                <bool>true</bool>
+               </property>
+               <widget class="QWidget" name="scrollAreaWidgetContents_3">
+                <property name="geometry">
+                 <rect>
+                  <x>0</x>
+                  <y>0</y>
+                  <width>286</width>
+                  <height>335</height>
+                 </rect>
+                </property>
+                <layout class="QVBoxLayout" name="verticalLayout_2">
+                 <item>
+                  <widget class="QWidget" name="FormularioWidget" native="true">
+                   <layout class="QVBoxLayout" name="verticalLayout_3">
+                    <item>
+                     <widget class="QLabel" name="label_3">
+                      <property name="text">
+                       <string>Nombre:</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="NombreLineEdit"/>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QWidget" name="widget_2" native="true">
+                   <layout class="QGridLayout" name="gridLayout_9">
+                    <item row="1" column="0">
+                     <widget class="QPlainTextEdit" name="CodigoHtmlPlainTextEdit">
+                      <property name="enabled">
+                       <bool>false</bool>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>200</height>
+                       </size>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="0">
+                     <widget class="QLabel" name="label_2">
+                      <property name="text">
+                       <string>Codigo Html</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="CssTab">
+            <attribute name="title">
+             <string>CSS</string>
+            </attribute>
+            <layout class="QGridLayout" name="gridLayout_12">
+             <item row="0" column="0">
+              <widget class="QScrollArea" name="scrollArea_3">
+               <property name="widgetResizable">
+                <bool>true</bool>
+               </property>
+               <widget class="QWidget" name="scrollAreaWidgetContents_4">
+                <property name="geometry">
+                 <rect>
+                  <x>0</x>
+                  <y>0</y>
+                  <width>96</width>
+                  <height>282</height>
+                 </rect>
+                </property>
+                <layout class="QVBoxLayout" name="verticalLayout_6">
+                 <item>
+                  <widget class="QWidget" name="FormularioWidget_2" native="true">
+                   <layout class="QVBoxLayout" name="verticalLayout_7"/>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QWidget" name="widget_3" native="true">
+                   <layout class="QGridLayout" name="gridLayout_10">
+                    <item row="1" column="0">
+                     <widget class="QPlainTextEdit" name="CodigoCssPlainTextEdit">
+                      <property name="enabled">
+                       <bool>false</bool>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>200</height>
+                       </size>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="0">
+                     <widget class="QLabel" name="label_7">
+                      <property name="text">
+                       <string>Codigo Css</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="JsTab">
+            <attribute name="title">
+             <string>JS/TS</string>
+            </attribute>
+            <layout class="QGridLayout" name="gridLayout_13">
+             <item row="0" column="0">
+              <widget class="QScrollArea" name="scrollArea_4">
+               <property name="widgetResizable">
+                <bool>true</bool>
+               </property>
+               <widget class="QWidget" name="scrollAreaWidgetContents_5">
+                <property name="geometry">
+                 <rect>
+                  <x>0</x>
+                  <y>0</y>
+                  <width>88</width>
+                  <height>282</height>
+                 </rect>
+                </property>
+                <layout class="QVBoxLayout" name="verticalLayout_8">
+                 <item>
+                  <widget class="QWidget" name="FormularioWidget_3" native="true">
+                   <layout class="QVBoxLayout" name="verticalLayout_9"/>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QWidget" name="widget_4" native="true">
+                   <layout class="QGridLayout" name="gridLayout_11">
+                    <item row="1" column="0">
+                     <widget class="QPlainTextEdit" name="CodigoJsPlainTextEdit">
+                      <property name="enabled">
+                       <bool>false</bool>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>200</height>
+                       </size>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="0">
+                     <widget class="QLabel" name="label_9">
+                      <property name="text">
+                       <string>Codigo Js</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QPushButton" name="FinalizarConstruccionPushButton">
+           <property name="text">
+            <string>Finalizar Construccion</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="PreviewWebWidget">
+   <property name="windowTitle">
+    <string>Preview Web</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>8</number>
+   </attribute>
+   <widget class="QWidget" name="PreviewWebWidgetContents">
+    <layout class="QGridLayout" name="gridLayout_6">
+     <item row="0" column="0">
+      <widget class="QWebEngineView" name="PreviewWebEngineView">
+       <property name="url">
+        <url>
+         <string>about:blank</string>
+        </url>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="ConsolaWidget">
+   <property name="windowTitle">
+    <string>Consola </string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>8</number>
+   </attribute>
+   <widget class="QWidget" name="ConsolaWidgetContents">
+    <layout class="QGridLayout" name="gridLayout">
+     <item row="2" column="2">
+      <widget class="QToolButton" name="LimpiarBtn">
+       <property name="text">
+        <string>Limpiar</string>
+       </property>
+       <property name="icon">
+        <iconset>
+         <normaloff>../iconos/limpieza.png</normaloff>../iconos/limpieza.png</iconset>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QToolButton" name="EjecutarBtn">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="text">
+        <string> Ejecutar</string>
+       </property>
+       <property name="icon">
+        <iconset>
+         <normaloff>../iconos/correr1.png</normaloff>../iconos/correr1.png</iconset>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="0" rowspan="4" colspan="2">
+      <widget class="QPlainTextEdit" name="ConsolaTextEdit">
+       <property name="font">
+        <font>
+         <family>Segoe UI</family>
+         <pointsize>-1</pointsize>
+        </font>
+       </property>
+       <property name="placeholderText">
+        <string>Escribe un comando y presiona Enter...</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="2">
+      <widget class="QToolButton" name="TerminarBtn">
+       <property name="text">
+        <string>Terminar</string>
+       </property>
+       <property name="icon">
+        <iconset>
+         <normaloff>../iconos/correr2.png</normaloff>../iconos/correr2.png</iconset>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <action name="GuardarAction">
+   <property name="text">
+    <string>Guardar</string>
+   </property>
+  </action>
+  <action name="GuardarTodoAction">
+   <property name="text">
+    <string>Guardar Todo</string>
+   </property>
+  </action>
+  <action name="MostrarConsolaAction">
+   <property name="text">
+    <string>Mostrar Consola</string>
+   </property>
+  </action>
+  <action name="MostrarHerramientasAction">
+   <property name="text">
+    <string>Mostrar Herramientas</string>
+   </property>
+  </action>
+  <action name="AbrirProyectoAction">
+   <property name="text">
+    <string>Abrir Proyecto (carpeta)</string>
+   </property>
+  </action>
+  <action name="AbrirArchivoAction">
+   <property name="text">
+    <string>Abrir Archivo</string>
+   </property>
+  </action>
+  <action name="NuevoProyectoAction">
+   <property name="text">
+    <string>Nuevo Proyecto</string>
+   </property>
+  </action>
+  <action name="EstablecerCarpetaInicialAction">
+   <property name="text">
+    <string>Establecer Carpeta Inicial</string>
+   </property>
+  </action>
+  <action name="EliminarCarpetaInicialAction">
+   <property name="text">
+    <string>Eliminar Carpeta Inicial</string>
+   </property>
+  </action>
+  <action name="MostrarVistaPreviaAction">
+   <property name="text">
+    <string>Mostrar Vista Previa (Web)</string>
+   </property>
+  </action>
+  <action name="MostrarAsistenteAction">
+   <property name="text">
+    <string>Mostrar Asistente</string>
+   </property>
+  </action>
+  <action name="MostrarNavegadorArchivosAction">
+   <property name="text">
+    <string>Mostrar Navegador de Archivos</string>
+   </property>
+  </action>
+  <action name="EditarAutocompletadosAction">
+   <property name="icon">
+    <iconset>
+     <normaloff>editar_asistente.png</normaloff>editar_asistente.png</iconset>
+   </property>
+   <property name="text">
+    <string>Editar Autocompletados</string>
+   </property>
+  </action>
+  <action name="EditarNodosAction">
+   <property name="text">
+    <string>Editar Nodos de Asistente</string>
+   </property>
+  </action>
+  <action name="CrearNodosAsistenteAction">
+   <property name="text">
+    <string>Crear Nodos de asistente</string>
+   </property>
+  </action>
+  <action name="CrearAutocompletadosAction">
+   <property name="text">
+    <string>Crear Autocompletados</string>
+   </property>
+  </action>
+  <action name="MostrarNumerosLineasAction">
+   <property name="text">
+    <string>Mostrar Numeros de Lineas</string>
+   </property>
+  </action>
+  <action name="OcultarNumerosLineasAction">
+   <property name="text">
+    <string>Ocultar Numeros de Lineas</string>
+   </property>
+  </action>
+  <action name="MostrarPreviewColoresAction">
+   <property name="text">
+    <string>Mostrar Preview de Colores</string>
+   </property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>QWebEngineView</class>
+   <extends>QWidget</extends>
+   <header location="global">QtWebEngineWidgets/QWebEngineView</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
