@@ -25,7 +25,7 @@
 
 1. **Clona este repositorio:**
    ```bash
-   git clone https://github.com/solisdaylan-cmd/ISPIDE
+   git clone https://github.com/Daygamer6034-cmd/ISPIDE
    ```
 
 2. **Ingresa a la carpeta del proyecto:**
